@@ -1,11 +1,24 @@
-import { ragChain } from "@/lib/rag-chain";
-import { NextResponse } from "next/server";
+import { ragChain } from "@/lib/rag-chain"
+import { ChatSchema } from "@/lib/validations/chat"
 
-export const POST = async (req : Request) => {
-    const { question } = await req.json();
-    const reponse = await ragChain(question)
+export async function POST(req: Request) {
 
-    return NextResponse.json({
-        answer : reponse,
-    });
+  const body = await req.json()
+
+  const parsed = ChatSchema.safeParse(body)
+
+  if (!parsed.success) {
+    return Response.json(
+      { error: "Invalid request" },
+      { status: 400 }
+    )
+  }
+
+  const { question } = parsed.data
+
+  const answer = await ragChain(question)
+
+  return Response.json({
+    answer
+  })
 }

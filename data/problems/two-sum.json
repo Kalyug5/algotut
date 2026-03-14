@@ -1,0 +1,56 @@
+{
+  "id": "problem-two-sum",
+  "type": "problem",
+
+  "title": "Two Sum",
+  "topic": "array",
+  "difficulty": "easy",
+
+  "pattern": "hash map",
+  "companies": ["Google", "Amazon", "Meta", "Apple", "Microsoft"],
+
+  "problemStatement": "Given an array of integers `nums` and an integer `target`, return indices of the two numbers such that they add up to `target`. You may assume that each input would have exactly one solution, and you may not use the same element twice.",
+
+  "constraints": [
+    "2 <= nums.length <= 10^4",
+    "-10^9 <= nums[i] <= 10^9",
+    "-10^9 <= target <= 10^9",
+    "Only one valid answer exists."
+  ],
+  
+  "bruteForce": {
+    "idea": "Use two nested loops to compare every possible pair of numbers in the array. For each pair, check if their sum equals the target.",
+    "code": "for (let i = 0; i < nums.length; i++) {\n  for (let j = i + 1; j < nums.length; j++) {\n    if (nums[i] + nums[j] === target) return [i, j];\n  }\n}",
+    "timeComplexity": "$O(n^2)$",
+    "spaceComplexity": "$O(1)$"
+  },
+
+  "optimized": {
+    "intuition": "As we walk through the array, we can 'remember' the numbers we've already seen by storing them in a Hash Map. For the current number, we simply check if the 'complement' (target minus current number) is already in our memory.",
+    "algorithmSteps": [
+      "Create an empty Hash Map to store {value: index}.",
+      "Iterate through the array once.",
+      "Calculate the 'complement': `target - nums[i]`.",
+      "Check if this complement exists in the Hash Map.",
+      "If it does, return the index from the map and the current index.",
+      "If it doesn't, add the current number and its index to the map and move to the next."
+    ],
+    "code": "const map = new Map();\nfor (let i = 0; i < nums.length; i++) {\n  const complement = target - nums[i];\n  if (map.has(complement)) return [map.get(complement), i];\n  map.set(nums[i], i);\n}",
+    "timeComplexity": "$O(n)$",
+    "spaceComplexity": "$O(n)$"
+  },
+
+  "hints": [
+    "Think about storing previously seen numbers.",
+    "Can you trade space for time?",
+    "The complement of x is (target - x). How quickly can you find that?"
+  ],
+
+  "edgeCases": [
+    "Array with only two elements (the minimum size).",
+    "Negative numbers in the array or a negative target.",
+    "The target is the sum of two identical numbers (e.g., target 6, array has two 3s)."
+  ],
+  "followUps": ["Can you solve it in linear time? (Already addressed in the optimized section)"],
+  "tags": ["array", "hash-table", "optimization"]
+}

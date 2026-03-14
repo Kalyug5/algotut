@@ -1,0 +1,39 @@
+{
+    "id": "concept-array-001",
+    "type": "concept",
+    "topic": "array",
+    "title": "Array",
+    "definition": "A linear data structure that stores a collection of elements of the same type in contiguous memory locations.",
+    "intuition": "Think of it like a row of lockers in a school hallway. Each locker has a specific number (index), and because they are all side-by-side, you can walk straight to any locker if you know its number.",
+    "internalWorking": "Arrays use a base memory address and an offset. To find an element at index i, the computer calculates: $Address = Base + (i \times element_size)$$. This allow for constant-time access.",
+    "operationsComplexity": {
+        "access": "O(1) - Direct access via index.",
+        "search": "O(n) - Must check each element one by one in the worst case.",
+        "insertion": "O(n) - May require shifting all subsequent elements to make space.",
+        "deletion": "O(n) - Requires shifting elements to fill the gap left behind."
+    },
+    "commonAlog": [
+        {
+            "name": "Two Pointers",
+            "explanation": "Using two indices (often at the start and end) to process the array from both sides toward the middle."
+        },
+        {
+            "name": "Sliding Window",
+            "explanation": "Maintaining a subset of elements (a window) that moves across the array to find subarrays meeting specific criteria."
+        }
+    ],
+    "whenNotToUse": "Avoid using basic arrays when you need frequent insertions/deletions at the beginning or middle, or when the total number of elements is unknown and changes constantly (use a Linked List or Dynamic Array instead).",
+    "relatedProblems": [
+        "two-sum",
+        "best-time-stock",
+        "container-with-most-water",
+        "move-zeroes"
+    ],
+    "tags": [
+        "linear-data-structure",
+        "basics",
+        "contiguous-memory",
+        "fixed-size",
+        "array"
+    ]
+}

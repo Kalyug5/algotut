@@ -1,0 +1,54 @@
+{
+  "id": "problem-best-time-stock",
+  "type": "problem",
+
+  "title": "Best Time to Buy and Sell Stock",
+  "topic": "array",
+  "difficulty": "easy",
+
+  "pattern": "One-pass / Greedy",
+  "companies": ["Google", "Amazon", "Meta", "Apple", "Adobe"],
+
+  "problemStatement": "You are given an array `prices` where `prices[i]` is the price of a given stock on the $i^{th}$ day. You want to maximize your profit by choosing a single day to buy one stock and choosing a different day in the future to sell that stock. Return the maximum profit you can achieve. If you cannot achieve any profit, return 0.",
+
+  "constraints": [
+    "1 <= prices.length <= 10^5",
+    "0 <= prices[i] <= 10^4"
+  ],
+  
+  "bruteForce": {
+    "idea": "Check every possible pair of buy and sell days. For each day $i$, calculate the profit if we sold on every day $j$ (where $j > i$).",
+    "code": "let maxProfit = 0;\nfor (let i = 0; i < prices.length; i++) {\n  for (let j = i + 1; j < prices.length; j++) {\n    maxProfit = Math.max(maxProfit, prices[j] - prices[i]);\n  }\n}\nreturn maxProfit;",
+    "timeComplexity": "$O(n^2)$",
+    "spaceComplexity": "$O(1)$"
+  },
+
+  "optimized": {
+    "intuition": "As we iterate through the list, we only care about two things: 'What is the cheapest price I've seen so far?' and 'If I sold at today's price, how much profit would I make?'",
+    "algorithmSteps": [
+      "Initialize `minPrice` to a very large number and `maxProfit` to 0.",
+      "Iterate through the `prices` array once.",
+      "Update `minPrice` if the current price is lower than the current `minPrice`.",
+      "Otherwise, calculate the potential profit (current price - `minPrice`) and update `maxProfit` if it's higher than the current value.",
+      "Return `maxProfit`."
+    ],
+    "code": "let minPrice = Infinity;\nlet maxProfit = 0;\nfor (let price of prices) {\n  if (price < minPrice) {\n    minPrice = price;\n  } else {\n    maxProfit = Math.max(maxProfit, price - minPrice);\n  }\n}\nreturn maxProfit;",
+    "timeComplexity": "$O(n)$",
+    "spaceComplexity": "$O(1)$"
+  },
+
+  "hints": [
+    "You can't sell before you buy.",
+    "Keep track of the minimum price encountered as you move forward.",
+    "The maximum profit is the largest difference between a price and a previous minimum."
+  ],
+
+  "edgeCases": [
+    "Prices are in strictly descending order (profit should be 0).",
+    "Array contains only one price (cannot sell, profit 0).",
+    "All prices are the same."
+  ],
+  "followUps": ["What if you could complete as many transactions as you like? (Best Time to Buy and Sell Stock II)"],
+  "tags": ["array", "greedy", "dynamic-programming"]
+}
+

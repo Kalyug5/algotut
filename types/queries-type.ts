@@ -1,0 +1,1 @@
+export type QueryTypes = "concept" | "hint" | "problem" | "practice" | "general";
